@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VERITAS · Hybrid Explainable Deepfake Forensics Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <span class="brand-name">VERITAS</span>
+      <span class="brand-tag">/ forensics console</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#console">Analyze</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#stack">Stack</a>
+    </nav>
+    <div class="nav-status">
+      <span class="status-dot"></span> ENGINE ONLINE
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO / LIVE CONSOLE ============ -->
+  <section class="hero" id="console">
+    <div class="hero-text">
+      <p class="eyebrow">Hybrid · Multi-Modal · Explainable</p>
+      <h1>Detect what the eye<br> can't catch.</h1>
+      <p class="hero-sub">
+        A working prototype of the proposed <strong>Hybrid Explainable Multi-Modal Framework
+        for Robust Detection and Real-Time Analysis</strong> — upload an image or a short video
+        and watch the pipeline extract visual, frequency-domain and temporal forensic signals,
+        fuse them, and explain its verdict.
+      </p>
+      <ul class="hero-points">
+        <li><span>01</span> Frequency-domain artifact scan</li>
+        <li><span>02</span> Texture &amp; blend-boundary analysis</li>
+        <li><span>03</span> Temporal consistency (video)</li>
+        <li><span>04</span> Visual explanation heatmap</li>
+      </ul>
+    </div>
+
+    <div class="console-panel">
+      <div class="console-topbar">
+        <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+        <span class="console-title">analysis_console.exe</span>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+        <div class="dropzone-inner" id="dropzoneInner">
+          <div class="dz-icon">⌁</div>
+          <p class="dz-title">Drop image or video</p>
+          <p class="dz-sub">or click to browse · JPG, PNG, MP4, MOV, WEBM</p>
+        </div>
+        <div class="scan-preview" id="scanPreview" hidden>
+          <img id="previewImg" alt="preview">
+          <video id="previewVid" muted playsinline hidden></video>
+          <div class="scanline" id="scanline" hidden></div>
+        </div>
+      </div>
+
+      <div class="console-footer">
+        <button class="btn-run" id="runBtn" disabled>Run Analysis</button>
+        <button class="btn-clear" id="clearBtn" disabled>Clear</button>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="results" id="results" hidden>
+        <div class="result-header">
+          <div class="verdict" id="verdict">
+            <span class="verdict-label" id="verdictLabel">—</span>
+            <span class="verdict-conf" id="verdictConf">confidence —</span>
+          </div>
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 120 120" class="gauge">
+              <circle cx="60" cy="60" r="52" class="gauge-bg"/>
+              <circle cx="60" cy="60" r="52" class="gauge-fg" id="gaugeFg"/>
+            </svg>
+            <div class="gauge-num" id="gaugeNum">0%</div>
+          </div>
+        </div>
+
+        <div class="meta-row" id="metaRow"></div>
+
+        <div class="results-body">
+          <div class="heatmap-block">
+            <p class="block-label">Explainable AI — anomaly heatmap</p>
+            <div class="heatmap-imgs">
+              <div>
+                <img id="origImg" alt="analyzed region">
+                <span>Analyzed region</span>
+              </div>
+              <div>
+                <img id="heatImg" alt="heatmap">
+                <span>Grad-CAM–style overlay</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="scores-block">
+            <p class="block-label">Feature-fusion breakdown</p>
+            <div id="scoreBars"></div>
+          </div>
+        </div>
+
+        <div class="raw-block">
+          <p class="block-label">Raw signal metrics</p>
+          <pre id="rawMetrics" class="raw-pre"></pre>
+        </div>
+      </div>
+
+      <div class="error-box" id="errorBox" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ PIPELINE ============ -->
+  <section class="pipeline" id="pipeline">
+    <p class="section-eyebrow">System workflow</p>
+    <h2>One media file, nine sequential checks.</h2>
+    <div class="pipeline-track" id="pipelineTrack">
+      <div class="step" data-step="1"><span class="step-n">01</span><span>Input Validation</span></div>
+      <div class="step" data-step="2"><span class="step-n">02</span><span>Preprocessing</span></div>
+      <div class="step" data-step="3"><span class="step-n">03</span><span>Face Detection &amp; Alignment</span></div>
+      <div class="step" data-step="4"><span class="step-n">04</span><span>Feature Extraction</span></div>
+      <div class="step" data-step="5"><span class="step-n">05</span><span>Multimodal Fusion</span></div>
+      <div class="step" data-step="6"><span class="step-n">06</span><span>Hybrid Classification</span></div>
+      <div class="step" data-step="7"><span class="step-n">07</span><span>Deepfake Verdict</span></div>
+      <div class="step" data-step="8"><span class="step-n">08</span><span>Explainable AI</span></div>
+      <div class="step" data-step="9"><span class="step-n">09</span><span>Result Display</span></div>
+    </div>
+  </section>
+
+  <!-- ============ CAPABILITIES ============ -->
+  <section class="capabilities" id="capabilities">
+    <p class="section-eyebrow">Feature comparison</p>
+    <h2>Where existing systems stop, this one continues.</h2>
+    <div class="cap-grid">
+      <div class="cap-card"><h3>Frequency-Domain Analysis</h3><p>FFT-based spectral inspection surfaces GAN/diffusion artifacts invisible in the pixel domain.</p></div>
+      <div class="cap-card"><h3>Temporal Consistency</h3><p>Frame-to-frame jitter analysis flags unnatural motion across a video's face region.</p></div>
+      <div class="cap-card"><h3>Blend-Boundary Detection</h3><p>Edge-density probing around face crops catches classic face-swap seams.</p></div>
+      <div class="cap-card"><h3>Explainable Output</h3><p>Every verdict ships with a heatmap showing exactly which regions drove the score.</p></div>
+      <div class="cap-card"><h3>Lightweight &amp; Real-Time</h3><p>Runs on CPU with sub-second inference — no GPU required for this prototype tier.</p></div>
+      <div class="cap-card"><h3>Multimodal-Ready</h3><p>Architecture reserves a fusion stage for audio (MFCC via LibROSA) in the full system.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section class="stack" id="stack">
+    <p class="section-eyebrow">Technology used</p>
+    <div class="stack-badges">
+      <span>Python</span><span>Flask</span><span>OpenCV</span><span>NumPy</span>
+      <span>REST API</span><span>TensorFlow*</span><span>PyTorch*</span><span>LibROSA*</span>
+      <span>Grad-CAM</span><span>LIME*</span>
+    </div>
+    <p class="stack-note">* Named in the full manuscript architecture — reserved integration points in this prototype's <code>app.py</code> (see the TODO markers) for swapping in trained CNN/RNN models and audio features.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>VERITAS — prototype build of the <em>Hybrid Explainable Multi-Modal Deepfake Detection Framework</em>. Academic project, Department of Computer Engineering, Shah &amp; Anchor Kutchhi Engineering College.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
